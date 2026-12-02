@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>SolarMemoria — Presentación</title>
+  <link rel="stylesheet" href="../../vendor/fonts/inter.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/carousel-viewer.css">
+</head>
+<body>
+  <section class="carousel" aria-roledescription="carrusel" aria-label="SolarMemoria">
+    <div class="carousel-controls">
+      <button type="button" data-direction="previous" aria-label="Lámina anterior">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+      <button type="button" data-direction="next" aria-label="Siguiente lámina">
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </div>
+
+    <div class="carousel-track" tabindex="0" role="group" aria-label="Láminas de la presentación">
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 8" data-marker-name="Ir a la lámina 1: Portada">
+        <img src="01.webp" alt="Portada: SolarMemoria, diciembre 2026" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 8" data-marker-name="Ir a la lámina 2: La idea">
+        <img src="02.webp" alt="Trece pasos guiados hasta una Memoria lista para revisar y firmar" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 8" data-marker-name="Ir a la lámina 3: Lugar y sombras">
+        <img src="03.webp" alt="Clima del lugar y sombras hora a hora" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 8" data-marker-name="Ir a la lámina 4: Strings y producción">
+        <img src="04.webp" alt="Comprobación de strings y producción anual estimada" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 8" data-marker-name="Ir a la lámina 5: Cables y estructura">
+        <img src="05.webp" alt="Secciones, protecciones y cargas en cubierta" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 8" data-marker-name="Ir a la lámina 6: Economía y normativa">
+        <img src="06.webp" alt="Estudio económico y actualización normativa con aprobación manual" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="7 de 8" data-marker-name="Ir a la lámina 7: La Memoria">
+        <img src="07.webp" alt="Memoria Técnica de Diseño en PDF, con anexos y planos" decoding="async">
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="8 de 8" data-marker-name="Ir a la lámina 8: Ficha técnica">
+        <img src="08.webp" alt="Ficha técnica de SolarMemoria" decoding="async">
+      </figure>
+    </div>
+
+    <p class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <div class="carousel-hud">
+      <div class="carousel-meta">
+        <span class="carousel-counter" data-carousel-counter aria-hidden="true">1 / 8</span>
+        <span class="carousel-caption" data-carousel-caption>Portada: SolarMemoria, diciembre 2026</span>
+      </div>
+      <nav class="carousel-markers" aria-label="Elegir lámina"></nav>
+    </div>
+  </section>
+
+  <script type="module" src="../../js/carousel-viewer.js"></script>
+</body>
+</html>
