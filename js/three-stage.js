@@ -27,9 +27,28 @@ const MINERAL_PALETTE = {
   dark:  { bg: 0x151e2a, primary: 0xf1f6fb, secondary: 0x8ea3b8, accent: 0x60a5fa },
 };
 
+function readCssHex(propName, fallbackHex) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(propName).trim();
+  const color = new THREE.Color();
+  try {
+    color.set(raw || fallbackHex);
+  } catch {
+    color.set(fallbackHex);
+  }
+  return color.getHex();
+}
+
 function getThemePalette() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  return MINERAL_PALETTE[isDark ? 'dark' : 'light'];
+  const fallback = MINERAL_PALETTE[isDark ? 'dark' : 'light'];
+  const toCss = (hex) => `#${hex.toString(16).padStart(6, '0')}`;
+  // Follow mood tokens so stage bg softens with the page grid instead of staying dense
+  return {
+    bg: readCssHex('--bg-primary', toCss(fallback.bg)),
+    primary: readCssHex('--text-title', toCss(fallback.primary)),
+    secondary: readCssHex('--text-secondary', toCss(fallback.secondary)),
+    accent: readCssHex('--palette-accent', toCss(fallback.accent)),
+  };
 }
 
 const SCENE_BUILDERS = {
