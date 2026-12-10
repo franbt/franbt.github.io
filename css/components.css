@@ -187,6 +187,12 @@
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
+@media (max-width: 639px) {
+  .stage {
+    min-height: 0;
+  }
+}
+
 .stage:hover,
 .stage:focus-within {
   background-image:
