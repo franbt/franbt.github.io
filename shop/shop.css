@@ -279,12 +279,26 @@ img {
 
 .mast h1 {
   margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.08em 0.34em 0.12em;
+  border: 5px solid var(--vermilion);
+  background: #0b0b0c;
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 36px);
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+}
+
+@media (forced-colors: active) {
+  .mast h1 {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
 }
 
 .plate-count {
@@ -485,11 +499,34 @@ img {
 }
 
 .price {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 28px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.price em,
+.pick-price small {
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.ship-limit {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
 }
 
 .acquire {
@@ -731,6 +768,9 @@ a.acquire {
 }
 
 .pick-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-variant-numeric: tabular-nums;
 }
 

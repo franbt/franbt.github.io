@@ -34,7 +34,7 @@ function renderItems(text, lang) {
           <span class="pick-name">${plate.title[lang]}</span>
         </span>
         <span class="pick-size">${plate.size}</span>
-        <span class="pick-price">${UVMS.money(plate.price)}</span>`;
+        <span class="pick-price">${UVMS.money(plate.price)} <small>${text.included}</small></span>`;
       if (plate.id === selected) label.querySelector("input").checked = true;
       return label;
     })

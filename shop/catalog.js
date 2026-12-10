@@ -14,7 +14,7 @@ function card(plate, text, lang) {
         <p>${plate.copy[lang]}</p>
       </div>
       <div class="card-foot">
-        <span class="price">${UVMS.money(plate.price)}</span>
+        <span class="price">${UVMS.money(plate.price)} <em>${text.included}</em></span>
         <a class="acquire" href="order.html?spec=${plate.id}">${text.acquire}</a>
       </div>
     </div>`;

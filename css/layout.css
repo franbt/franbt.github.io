@@ -274,6 +274,34 @@ button {
   color: #161616;
 }
 
+:root[data-mood="morning"] .masthead-title,
+:root[data-mood="afternoon"] .masthead-title,
+:root[data-mood="night"] .masthead-title {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.06em 0.32em 0.1em;
+  line-height: 1.15;
+}
+
+:root[data-mood="morning"] .masthead-title,
+:root[data-mood="afternoon"] .masthead-title {
+  background: #ffffff;
+  color: #111111;
+}
+
+:root[data-mood="night"] .masthead-title {
+  background: #1e5ad8;
+  color: #ffffff;
+}
+
+@media (forced-colors: active) {
+  .masthead-title {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
 .masthead-lead {
   font-size: var(--text-base);
   font-weight: 620;
