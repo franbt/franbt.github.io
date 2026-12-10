@@ -65,9 +65,10 @@
   --holo-foil-blend: overlay;
   --holo-foil-opacity-active: 0.44;
 
-  /* Subtle Tactile Mineral Grain (local inline SVG data URI) */
-  --svg-noise-light: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  --svg-noise-dark: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  /* Subtle Tactile Mineral Grain (local inline SVG data URI)
+     Lower baseFrequency + opacity keeps the page grid from reading as dense after mood color changes */
+  --svg-noise-light: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  --svg-noise-dark: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
 
   /* Raw Light / Dark Palette Primitives */
   --accent-light: #0f4c85;
@@ -121,7 +122,7 @@
   --bg-elevated: var(--bg-elevated-light);
   --bg-canvas: var(--bg-canvas-light);
   --bg-hover: var(--accent-soft-light);
-  --bg-texture: var(--svg-noise-light), linear-gradient(175deg, #d0dde9 0%, #bcccdb 100%);
+  --bg-texture: var(--svg-noise-light), linear-gradient(175deg, #d0dde9 0%, #c6d5e3 40%, #bcccdb 100%);
   --card-satin-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
   --card-media-bg: linear-gradient(180deg, #edf3f8 0%, #dde7f0 100%);
 
@@ -168,7 +169,7 @@
     --bg-elevated: var(--bg-elevated-dark);
     --bg-canvas: var(--bg-canvas-dark);
     --bg-hover: var(--accent-soft-dark);
-    --bg-texture: var(--svg-noise-dark), linear-gradient(175deg, #101925 0%, #070d14 100%);
+    --bg-texture: var(--svg-noise-dark), linear-gradient(175deg, #101925 0%, #0c131c 45%, #070d14 100%);
     --card-satin-bg: linear-gradient(180deg, #172333 0%, #101924 100%);
     --card-media-bg: linear-gradient(180deg, #1a283a 0%, #111b27 100%);
     --line: var(--line-dark);
@@ -218,7 +219,7 @@
 /* Explicit User Theme Overrides */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-texture: var(--svg-noise-light), linear-gradient(175deg, #d0dde9 0%, #bcccdb 100%);
+  --bg-texture: var(--svg-noise-light), linear-gradient(175deg, #d0dde9 0%, #c6d5e3 40%, #bcccdb 100%);
   --card-satin-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
   --card-media-bg: linear-gradient(180deg, #edf3f8 0%, #dde7f0 100%);
   --card-shadow: 0 10px 30px rgba(10, 28, 48, 0.09);
@@ -233,7 +234,7 @@
   --bg-elevated: var(--bg-elevated-dark);
   --bg-canvas: var(--bg-canvas-dark);
   --bg-hover: var(--accent-soft-dark);
-  --bg-texture: var(--svg-noise-dark), linear-gradient(175deg, #101925 0%, #070d14 100%);
+  --bg-texture: var(--svg-noise-dark), linear-gradient(175deg, #101925 0%, #0c131c 45%, #070d14 100%);
   --card-satin-bg: linear-gradient(180deg, #172333 0%, #101924 100%);
   --card-media-bg: linear-gradient(180deg, #1a283a 0%, #111b27 100%);
   --line: var(--line-dark);
@@ -273,7 +274,7 @@
   --bg-elevated: #ffffff;
   --bg-canvas: #e4eded;
   --bg-hover: rgba(75, 91, 129, 0.1);
-  --bg-texture: var(--svg-noise-light), linear-gradient(172deg, #BED2D2 0%, #c6d0c9 54%, #ADBC96 100%);
+  --bg-texture: var(--svg-noise-light), linear-gradient(172deg, #BED2D2 0%, #c4d3cf 28%, #c5d0c6 55%, #b9c6ad 78%, #ADBC96 100%);
   --card-satin-bg: linear-gradient(180deg, #fcfdfd 0%, #edf2f1 100%);
   --card-media-bg: linear-gradient(180deg, #e5eeee 0%, #dce4dc 100%);
   --line: #6d7582;
@@ -305,7 +306,7 @@
   --bg-elevated: #ffffff;
   --bg-canvas: #e9f0ee;
   --bg-hover: rgba(236, 151, 176, 0.16);
-  --bg-texture: var(--svg-noise-light), linear-gradient(168deg, #D1E1DE 0%, #dce2de 55%, #e8d5db 100%);
+  --bg-texture: var(--svg-noise-light), linear-gradient(168deg, #D1E1DE 0%, #d6e2de 26%, #dde0dc 52%, #e3dadc 76%, #e8d5db 100%);
   --card-satin-bg: linear-gradient(180deg, #ffffff 0%, #f1f6f4 100%);
   --card-media-bg: linear-gradient(180deg, #e6f0ee 0%, #e5e4e0 100%);
   --line: #78856D;
@@ -337,7 +338,7 @@
   --bg-elevated: #fdfbfa;
   --bg-canvas: #E3E3E2;
   --bg-hover: rgba(223, 107, 56, 0.12);
-  --bg-texture: var(--svg-noise-light), linear-gradient(170deg, #f5dc86 0%, #e5a578 52%, #c47a57 100%);
+  --bg-texture: var(--svg-noise-light), linear-gradient(170deg, #efe2b4 0%, #ebcfa0 24%, #e5b888 50%, #d99a6e 76%, #cd8660 100%);
   --card-satin-bg: linear-gradient(180deg, #fcfaf8 0%, #E3E3E2 100%);
   --card-media-bg: linear-gradient(180deg, #edeae7 0%, #E3E3E2 100%);
   --line: #A15131;
@@ -369,7 +370,7 @@
   --bg-elevated: #28162c;
   --bg-canvas: #120b18;
   --bg-hover: rgba(200, 112, 145, 0.16);
-  --bg-texture: var(--svg-noise-dark), linear-gradient(172deg, #3A1934 0%, #271738 46%, #0B0810 100%);
+  --bg-texture: var(--svg-noise-dark), linear-gradient(172deg, #3A1934 0%, #301838 26%, #22142c 52%, #150e1c 78%, #0B0810 100%);
   --card-satin-bg: linear-gradient(180deg, #27152a 0%, #150d1b 100%);
   --card-media-bg: linear-gradient(180deg, #3A1934 0%, #1c1129 100%);
   --line: #944382;
