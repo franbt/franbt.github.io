@@ -50,7 +50,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 160ms var(--ease-out);
   --transition-base: 260ms var(--ease-out);
-  --holo-base-height: clamp(2.15rem, 3vw, 2.9rem);
+  --holo-base-height: 0px;
   --holo-spring-easing: linear(
     0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
     1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
@@ -259,36 +259,37 @@
 /* ==========================================================================
    TIME-OF-DAY MOOD PALETTES (Exact reference palettes from vendor/mood_references)
    Evaluated once on page load / reload (no background timer)
-   Morning   (07:00–11:59) : #240200 #13173F #4B5B81 #919290 #ADBC96 #BED2D2
-   Afternoon (12:00–16:59) : #D1E1DE #EC97B0 #A6A49F #9BAE62 #78856D #2E5A2F #4A1419 #B63440
-   Evening   (17:00–19:59) : #431A11 #643B2B #A15131 #DF6B38 #FDDC65 #E3E3E2
+   Morning   (07:00–11:59) : dawn gold, clear sky, fresh mint
+   Afternoon (12:00–16:59) : high sun, leaf, open sky
+   Evening   (17:00–19:59) : amber, coral, rose
    Night     (20:00–06:59) : #FAF9FB #C87091 #944382 #543376 #3A1934 #0B0810 #CC4F5A #F48470
    ========================================================================== */
 :root[data-mood="morning"] {
   color-scheme: light;
-  --palette-accent: #4B5B81;
-  --stage-accent-bar: #4B5B81;
-  --bg-primary: #BED2D2;
-  --bg-card: #f7f9f8;
+  --palette-accent: #e25a2a;
+  --stage-accent-bar: #1a7ec4;
+  --bg-primary: #ffffff;
+  --bg-card: #fffdf8;
   --bg-elevated: #ffffff;
-  --bg-canvas: #e4eded;
-  --bg-hover: rgba(75, 91, 129, 0.1);
-  --bg-texture: var(--svg-noise-light), linear-gradient(172deg, #BED2D2 0%, #c6d0c9 54%, #ADBC96 100%);
-  --card-satin-bg: linear-gradient(180deg, #fcfdfd 0%, #edf2f1 100%);
-  --card-media-bg: linear-gradient(180deg, #e5eeee 0%, #dce4dc 100%);
-  --line: #6d7582;
-  --line-strong: #13173F;
-  --card-shadow: 0 10px 30px rgba(19, 23, 63, 0.1);
+  --bg-canvas: #f4fbff;
+  --bg-hover: rgba(226, 90, 42, 0.12);
+  --bg-gradient-size: 100% 160vh;
+  --bg-texture: var(--svg-noise-light), linear-gradient(180deg, color-mix(in oklab, #ffd27a 16%, transparent) 0%, color-mix(in oklab, #8fd4ff 12%, transparent) 60%, transparent 100%);
+  --card-satin-bg: linear-gradient(180deg, #fffefb 0%, #e5f6ff 100%);
+  --card-media-bg: linear-gradient(180deg, #fff1cc 0%, #d4f1ff 100%);
+  --line: #1a6f9c;
+  --line-strong: #123a62;
+  --card-shadow: 0 10px 30px rgba(18, 58, 98, 0.12);
   --card-satin-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), var(--card-shadow);
-  --text-title: #13173F;
-  --text-primary: #240200;
-  --text-secondary: #3a4563;
-  --text-muted: #4B5B81;
-  --focus-ring: #13173F;
-  --status-done: #3b5933;
-  --status-progress: #4B5B81;
-  --scrollbar-thumb: #4B5B81;
-  --scrollbar-track: #BED2D2;
+  --text-title: #10283c;
+  --text-primary: #10283c;
+  --text-secondary: #1a4564;
+  --text-muted: #1a5074;
+  --focus-ring: #c2410c;
+  --status-done: #0f7a4a;
+  --status-progress: #d4531c;
+  --scrollbar-thumb: #1a7ec4;
+  --scrollbar-track: #eef8fb;
   --holo-color-a: #5eead4;
   --holo-color-b: #818cf8;
   --holo-color-c: #f0abfc;
@@ -298,29 +299,30 @@
 
 :root[data-mood="afternoon"] {
   color-scheme: light;
-  --palette-accent: #2E5A2F;
-  --stage-accent-bar: #B63440;
-  --bg-primary: #D1E1DE;
-  --bg-card: #fafcfb;
+  --palette-accent: #d1264a;
+  --stage-accent-bar: #178a3c;
+  --bg-primary: #ffffff;
+  --bg-card: #fffef6;
   --bg-elevated: #ffffff;
-  --bg-canvas: #e9f0ee;
-  --bg-hover: rgba(236, 151, 176, 0.16);
-  --bg-texture: var(--svg-noise-light), linear-gradient(168deg, #D1E1DE 0%, #dce2de 55%, #e8d5db 100%);
-  --card-satin-bg: linear-gradient(180deg, #ffffff 0%, #f1f6f4 100%);
-  --card-media-bg: linear-gradient(180deg, #e6f0ee 0%, #e5e4e0 100%);
-  --line: #78856D;
-  --line-strong: #2E5A2F;
-  --card-shadow: 0 10px 30px rgba(74, 20, 25, 0.08);
+  --bg-canvas: #f7fbf2;
+  --bg-hover: rgba(209, 38, 74, 0.12);
+  --bg-gradient-size: 100% 160vh;
+  --bg-texture: var(--svg-noise-light), linear-gradient(180deg, color-mix(in oklab, #ffe08a 16%, transparent) 0%, color-mix(in oklab, #d1264a 8%, transparent) 62%, transparent 100%);
+  --card-satin-bg: linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
+  --card-media-bg: linear-gradient(180deg, #fff3b0 0%, #d7f4ff 100%);
+  --line: #1a7a38;
+  --line-strong: #145c28;
+  --card-shadow: 0 10px 30px rgba(20, 92, 40, 0.12);
   --card-satin-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--card-shadow);
-  --text-title: #4A1419;
-  --text-primary: #1f2b20;
-  --text-secondary: #465240;
-  --text-muted: #525f4b;
-  --focus-ring: #B63440;
-  --status-done: #2E5A2F;
-  --status-progress: #B63440;
-  --scrollbar-thumb: #78856D;
-  --scrollbar-track: #D1E1DE;
+  --text-title: #142816;
+  --text-primary: #142816;
+  --text-secondary: #1c4a24;
+  --text-muted: #1f5528;
+  --focus-ring: #c2183a;
+  --status-done: #14733a;
+  --status-progress: #d1264a;
+  --scrollbar-thumb: #178a3c;
+  --scrollbar-track: #f4fbe8;
   --holo-color-a: #34d399;
   --holo-color-b: #38bdf8;
   --holo-color-c: #f472b6;
@@ -330,29 +332,30 @@
 
 :root[data-mood="evening"] {
   color-scheme: light;
-  --palette-accent: #A15131;
-  --stage-accent-bar: #DF6B38;
-  --bg-primary: #E3E3E2;
-  --bg-card: #f8f6f4;
-  --bg-elevated: #fdfbfa;
-  --bg-canvas: #E3E3E2;
-  --bg-hover: rgba(223, 107, 56, 0.12);
-  --bg-texture: var(--svg-noise-light), linear-gradient(170deg, #f5dc86 0%, #e5a578 52%, #c47a57 100%);
-  --card-satin-bg: linear-gradient(180deg, #fcfaf8 0%, #E3E3E2 100%);
-  --card-media-bg: linear-gradient(180deg, #edeae7 0%, #E3E3E2 100%);
-  --line: #A15131;
-  --line-strong: #431A11;
-  --card-shadow: 0 12px 34px rgba(67, 26, 17, 0.16);
-  --card-satin-shadow: inset 0 1px 0 rgba(253, 220, 101, 0.35), var(--card-shadow);
-  --text-title: #431A11;
-  --text-primary: #431A11;
-  --text-secondary: #643B2B;
-  --text-muted: #643B2B;
-  --focus-ring: #431A11;
-  --status-done: #643B2B;
-  --status-progress: #A15131;
-  --scrollbar-thumb: #A15131;
-  --scrollbar-track: #E3E3E2;
+  --palette-accent: #e23b1a;
+  --stage-accent-bar: #ff5a1f;
+  --bg-primary: #ffffff;
+  --bg-card: #fff8f1;
+  --bg-elevated: #ffffff;
+  --bg-canvas: #fff6f1;
+  --bg-hover: rgba(226, 59, 26, 0.12);
+  --bg-gradient-size: 100% 160vh;
+  --bg-texture: var(--svg-noise-light), linear-gradient(180deg, color-mix(in oklab, #ffc56a 16%, transparent) 0%, color-mix(in oklab, #ff8f7a 12%, transparent) 62%, transparent 100%);
+  --card-satin-bg: linear-gradient(180deg, #fffaf4 0%, #ffe4c4 100%);
+  --card-media-bg: linear-gradient(180deg, #ffe08a 0%, #ffd0b4 100%);
+  --line: #b84312;
+  --line-strong: #6b2208;
+  --card-shadow: 0 12px 34px rgba(107, 34, 8, 0.14);
+  --card-satin-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.7), var(--card-shadow);
+  --text-title: #3d1008;
+  --text-primary: #3d1008;
+  --text-secondary: #6b2410;
+  --text-muted: #7a2c10;
+  --focus-ring: #9a2208;
+  --status-done: #8a3a10;
+  --status-progress: #e23b1a;
+  --scrollbar-thumb: #e23b1a;
+  --scrollbar-track: #fff4ea;
   --holo-color-a: #fb923c;
   --holo-color-b: #fde047;
   --holo-color-c: #e879f9;

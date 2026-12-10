@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UVMS — Pedido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Hanken+Grotesk:ital,wght@0,500..800;1,500..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body data-page="order">
+  <header class="site-header no-print">
+    <div class="coord-bar">
+      <div class="shell">
+        <div class="cluster">
+          <span class="swatch" aria-hidden="true"></span>
+          <span class="sep">|</span>
+          <span>39° 13′ 33″ N, 6° 05′ 42″ W</span>
+        </div>
+        <div class="cluster">
+          <span class="currency">[ EUR€ ]</span>
+          <span class="version" data-i18n="version">[ Versión / spec:0.1 ]</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <div class="shell">
+        <a class="brand" href="./">
+          <img alt="" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTv49elJ37Mbi52BOzBbBhYkPKcPqKFAVLuhQJBDkQeT2gu7lA59HX-XGfHcHpEHYJllGnvhAwDCcbLuj5HtS06jd8WoSpuxq1Aq_trIgWQQV7g60HVqpZ4x3lPsAb4QwP2FGy8Xo0Zh4s83FJHwl6YnsKhgLDnHDYXD99RkWV_dmbjPoJPSSN0bj_Vwcklzl5cRWSaU-_Ddki1Z2DNDnLAxLhB_s8er2ICS6OtSyGmbp_acekbDHF2EphltShBZyO">
+          <span>UVMS</span>
+        </a>
+        <div class="nav-tools">
+          <div class="lang" role="group" data-lang-toggle aria-label="Idioma">
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          </div>
+          <a class="order-link" href="order.html" aria-current="page" data-i18n="order">Pedido</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form class="order-sheet shell" data-order>
+      <header class="order-mast">
+        <div>
+          <p class="kicker"><i></i> <span data-i18n="orderKicker">Hoja de pedido</span></p>
+          <h1 data-i18n="orderHeading">Pedido</h1>
+        </div>
+        <p class="order-ref"><span data-i18n="reference">Referencia</span> <strong data-ref>UVMS</strong></p>
+      </header>
+
+      <p class="order-lead" data-i18n="orderLead">Una plancha por hoja. Imprímela y elige «Guardar como PDF», luego envía el archivo a saavento@gmail.com. En el asunto indica la referencia y tu nombre.</p>
+
+      <fieldset>
+        <legend data-i18n="customer">Cliente</legend>
+        <div class="fields">
+          <label><span data-i18n="name">Nombre</span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="email">Correo</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span data-i18n="phone">Teléfono</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="span-2"><span data-i18n="address">Dirección</span><input name="address" autocomplete="street-address" required></label>
+          <label><span data-i18n="postal">Código postal</span><input name="postal" autocomplete="postal-code" required></label>
+          <label><span data-i18n="city">Ciudad</span><input name="city" autocomplete="address-level2" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="delivery">Entrega</legend>
+        <p class="ship-note" data-i18n="post">Todos los pedidos se envían por correo.</p>
+        <input type="hidden" name="delivery" value="post">
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="payment">Pago</legend>
+        <div class="choices">
+          <label><input type="radio" name="payment" value="transfer" required><span data-i18n="transfer">Transferencia bancaria</span></label>
+          <label><input type="radio" name="payment" value="bizum"><span data-i18n="bizum">Bizum</span></label>
+          <label><input type="radio" name="payment" value="cash"><span data-i18n="cash">Contra reembolso</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="item">Plancha</legend>
+        <div class="picks" data-items></div>
+        <p class="edition-size" data-edition-size hidden>
+          <img data-size-bust alt="" src="bust-m.jpg">
+          <span data-i18n="designedSize">Talla de esta edición</span>
+          <strong data-size-value></strong>
+          <span data-i18n="sizeOnly">Esta edición se hizo solo en esta talla. No hay más tallas disponibles.</span>
+        </p>
+      </fieldset>
+
+      <label class="notes">
+        <span><span data-i18n="notes">Notas</span> <em data-i18n="notesHint">Opcional</em></span>
+        <textarea name="notes" rows="3"></textarea>
+      </label>
+
+      <p class="order-mail" data-i18n="mailLine">Envía este PDF a saavento@gmail.com</p>
+      <button class="acquire no-print" type="submit" data-i18n="print">Imprimir / guardar PDF</button>
+    </form>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="shell">
+      <strong data-i18n="press">UVMS prensa de archivo</strong>
+      <span>© 2025</span>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>

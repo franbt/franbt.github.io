@@ -490,7 +490,7 @@ export function initHoloCards() {
   reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   startTime = performance.now();
 
-  const hasWebGL = initSharedRenderer();
+  const hasWebGL = false;
 
   const observer = 'IntersectionObserver' in window
     ? new IntersectionObserver(
@@ -521,34 +521,12 @@ export function initHoloCards() {
       stage.appendChild(foil);
     }
 
-    // Inject hologram emitter pedestal directly beneath .stage inside .stage-slot
-    let base = slot.querySelector(':scope > .holo-base');
-    if (!base) {
-      base = document.createElement('div');
-      base.className = 'holo-base';
-      base.setAttribute('aria-hidden', 'true');
-      slot.appendChild(base);
-    }
-
-    let canvas = null;
-    let ctx2d = null;
-    if (hasWebGL) {
-      canvas = document.createElement('canvas');
-      canvas.className = 'holo-base-canvas';
-      canvas.width = HOLO_WIDTH;
-      canvas.height = HOLO_HEIGHT;
-      base.appendChild(canvas);
-      ctx2d = canvas.getContext('2d');
-    } else {
-      base.classList.add('is-fallback');
-    }
-
     const card = {
       slot,
       stage,
-      base,
-      canvas,
-      ctx2d,
+      base: null,
+      canvas: null,
+      ctx2d: null,
       seed: (index + 1) * 0.23,
       isVisible: true,
       isTilting: false,
